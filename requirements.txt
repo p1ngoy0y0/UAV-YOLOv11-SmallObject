@@ -1,7 +1,6 @@
 # --- Web Framework & Async ---
 fastapi>=0.124.0
 uvicorn>=0.33.0
-httpx>=0.24.0
 python-multipart>=0.0.20
 
 # --- AI Core ---
@@ -14,11 +13,11 @@ pillow>=10.4.0
 pyyaml>=6.0.0
 requests>=2.32.0
 scipy>=1.10.0
+tqdm>=4.64.0
 psutil>=7.2.0
 ultralytics-thop>=2.0.19
 
 
-# --- LLM & Data Science ---
-openai>=1.0.0
+# --- Data Validation & Science ---
 pydantic>=2.0.0
 numpy>=1.24.0

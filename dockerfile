@@ -1,5 +1,5 @@
-# 1. 指定維護中的 Python 版本 (Bullseye)，避免 EOL 帶來的連結錯誤
-FROM python:3.8-slim-bullseye
+# 1. 指定維護中的 Python 版本 (Bookworm)，避免 Bullseye EOL 帶來的 apt 404 錯誤
+FROM python:3.10-slim-bookworm
 
 WORKDIR /workspace
 
@@ -9,7 +9,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # 3. 升級 apt 軟體源，安裝必要依賴，並清理緩存以減小體積
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-    libgl1-mesa-glx \
+    libgl1 \
     libglib2.0-0 \
     zstd \
     curl \
@@ -19,7 +19,6 @@ RUN apt-get update && \
 # 4. 複製環境與業務邏輯
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-RUN pip install --no-cache-dir python-multipart
 
 COPY api/ ./api/
 COPY ultralytics/ ./ultralytics/

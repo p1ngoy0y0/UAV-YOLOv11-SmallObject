@@ -1,0 +1,23 @@
+task: detect # (str) YOLO task, i.e. detect, segment, classify, pose, obb
+mode: train # (str) YOLO mode, i.e. train, val, predict, export, track, benchmark
+
+# Train settings -------------------------------------------------------------------------------------------------------
+epochs: 300 # (int) number of epochs to train for
+batch: 16 # (int) number of images per batch (-1 for AutoBatch)
+imgsz: 640 # (int | list) input images size as int for train and val modes, or list[h,w] for predict and export modes
+optimizer: SGD # (str) optimizer to use, choices=[SGD, Adam, Adamax, AdamW, NAdam, RAdam, RMSProp, auto]
+seed: 124 # (int) random seed for reproducibility
+cos_lr: True # (bool) use cosine learning rate scheduler
+patience: 30
+
+# Visualize settings ---------------------------------------------------------------------------------------------------
+line_width: 1 # (int, optional) line width of the bounding boxes. Scaled to image size if None.
+show_conf: False # (bool) show prediction confidence, i.e. '0.99'
+
+# Hyperparameters ------------------------------------------------------------------------------------------------------
+lr0: 0.01 # (float) initial learning rate (i.e. SGD=1E-2, Adam=1E-3)
+lrf: 0.01 # (float) final learning rate (lr0 * lrf)
+momentum: 0.932 # (float) SGD momentum/Adam beta1
+weight_decay: 0.0005 # (float) optimizer weight decay 5e-4
+mosaic: 1.0         # 初始 mosaic 機率
+close_mosaic: 100

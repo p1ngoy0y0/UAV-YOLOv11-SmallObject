@@ -29,25 +29,22 @@
 2. **輕量化**：在大幅提升精度的同時，參數量僅微幅增加至 12.02M，極具邊緣端部署潛力。
 
 ## ⚙️延伸專案說明
-本部分實現將研究模型落地為高並發、高可用性的邊緣推論服務，服務端採用 FastAPI 異步架構，實現視覺推論與 LLM 診斷引擎的解耦與非同步調度。
+本部分實現將研究模型落地為高並發、高可用性的邊緣推論服務，服務端採用 FastAPI 異步架構，將視覺推論與 API 請求調度解耦。
 
 ### 核心技術
 
 *   **Asymmetric Compute Pipeline**:
     *   I/O Bound: 運用 async/await 處理高並發 API 請求。
-    *   Compute Bound: 將視覺推論與 LLM 推論分離，避免 Event Loop 阻塞。
-*   **Containerized Orchestration**: 透過 Docker Multi-stage Build 與 docker-compose 定義微服務環境，確保研究室模型在不同生產環境的可重現性。
+    *   Compute Bound: 將視覺推論邏輯封裝為獨立元件，降低耦合並提升維護性。
+*   **Containerized Orchestration**: 透過 Docker 與 docker-compose 定義容器化環境，確保研究室模型在不同生產環境的可重現性。
 *   **SoC Architecture**: 嚴格執行「關注點分離 (Separation of Concerns)」，將 AI 引擎（算力密集）與 API 服務（請求分發）解耦，利於未來真正佈署於邊緣運算裝置（如 NVIDIA Jetson 或工業級嵌入式運算單元）。
 
 ## 資料夾結構 (Repository Structure)：
 ```bash
-├── api/                            #FastAPI 服務
-│   ├──routers                      
-│   │   ├──agent_router.py          #LLM 路由
-│   │   └──cv_router.py             #視覺推論路由
-│   ├──services
-│   │   └──agent_service.py         #LLM agent
-│   ├──__init__.py
+├── api/                            # FastAPI 服務
+│   ├── routers/
+│   │   └── cv_router.py            # 視覺推論路由
+│   ├── __init__.py
 │   ├── app.py
 │   ├── detector.py
 │   └── main.py
@@ -65,7 +62,6 @@
 ├── .gitignore                      # 版本控制忽略清單
 ├── docker-compose.yml              # Docker Compose 設定檔
 ├── dockerfile                      # Dockerfile (FastAPI)
-├── dockerfile.ollama               # Dockerfile (LLM)
 ├── README.md                       # 專案說明文件
 ├── requirements.txt                # 環境依賴清單
 └── Thesis.pdf                      # 論文內容簡介(A0海報格式)

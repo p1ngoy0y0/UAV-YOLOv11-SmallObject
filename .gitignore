@@ -2,7 +2,10 @@
 *.pt
 *.onnx
 *.engine
-ollama_data/
+train/runs/
+.vscode/
+wandb/
+GEMINI.md
 
 # Python 暫存檔
 __pycache__/
@@ -19,8 +22,12 @@ uav_yolo11_SmallObject/
 *.egg-info/
 *.egg
 
-
 # 數據集
 datasets/
 data/*
 !data/demo.jpg
+
+#其他
+ollama_data
+
+Portfolio_prune

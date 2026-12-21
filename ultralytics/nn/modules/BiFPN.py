@@ -14,7 +14,7 @@ class Conv(nn.Module):
     default_act = nn.SiLU()  # default activation
     def __init__(self, c1, c2, k=1, s=1, p=None, g=1, d=1, act=True):
         super().__init__()
-        self.conv = nn.Conv2d(c1, c2, k, s, autopad(k, p, d), groups=1, dilation=d, bias=False)
+        self.conv = nn.Conv2d(c1, c2, k, s, autopad(k, p, d), groups=g, dilation=d, bias=False)
         self.bn = nn.BatchNorm2d(c2)
         self.act = self.default_act if act is True else act if isinstance(act, nn.Module) else nn.Identity()
  
@@ -36,7 +36,6 @@ class SeparableConv(nn.Module):
         s: stride for depthwise conv
         """
         super().__init__()
-        # 使用您定義的 Conv 模組來建構
         # 1. 深度卷積 (Depthwise): c1 -> c1, groups=c1
         self.conv_dw = Conv(c1, c1, k, s, p=None, g=1, act=act)
         # 2. 逐點卷積 (Pointwise): c1 -> c2
@@ -52,17 +51,13 @@ class SeparableConv(nn.Module):
 
 class BiFPN_Concat(nn.Module):
     def __init__(self, c1, c2):
-        super(BiFPN_Concat, self).__init__()
+        super().__init__()
         self.w1_weight = nn.Parameter(torch.ones(2, dtype=torch.float32), requires_grad=True)
         self.w2_weight = nn.Parameter(torch.ones(3, dtype=torch.float32), requires_grad=True)
-        # 使用 1e-4 是 EfficientDet 論文中的標準值
-        self.epsilon = 1e-4  # <--- MODIFIED (0.0001 也可以)
+        # 使用 1e-4 EfficientDet 論文中標準值
+        self.epsilon = 1e-4 
         
-        # MODIFIED: 改用 SeparableConv (深度可分離卷積)
         self.conv = SeparableConv(c1, c2)
-        
-        # REMOVED: 移除額外的激活函數
-        # self.act = nn.ReLU() <--- REMOVED
  
     def forward(self, x):  
         if len(x) == 2:
@@ -70,7 +65,6 @@ class BiFPN_Concat(nn.Module):
             w = torch.relu(self.w1_weight)
             weight = w / (torch.sum(w, dim=0) + self.epsilon)
             
-            # MODIFIED: 移除 self.act()
             x = self.conv(weight[0] * x[0] + weight[1] * x[1])
         
         elif len(x) == 3:
@@ -78,7 +72,6 @@ class BiFPN_Concat(nn.Module):
             w = torch.relu(self.w2_weight)
             weight = w / (torch.sum(w, dim=0) + self.epsilon)
             
-            # MODIFIED: 移除 self.act()
             x = self.conv(weight[0] * x[0] + weight[1] * x[1] + weight[2] * x[2])
         
         return x

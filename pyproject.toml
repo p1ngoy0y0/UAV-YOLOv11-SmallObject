@@ -1,46 +1,28 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=61.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "uav-yolo11-SmallObject"
-version = "1.0.0"
-description = "基於 BiFPN 與 SPD-Conv 改進之 YOLOv11 無人機小物件偵測 FastAPI"
-requires-python = ">=3.8"
-# 核心運行依賴：只放直接 import 的一級套件
+name = "ultralytics"
+version = "8.3.0"
 dependencies = [
-    "fastapi==0.124.4",
-    "uvicorn==0.33.0",
-    "pydantic==2.10.6",
-    "python-multipart==0.0.20", # FastAPI 處理圖片上傳必備
-    "torch==2.4.1", 
-    "torchvision==0.19.1",
-    "numpy==1.24.4",
-    "opencv-python==4.13.0.92",
-    "pillow==10.4.0",
-    "PyYAML==6.0.3",
-    "requests==2.32.4",
-    "scipy==1.10.1",
-    "tqdm==4.67.3",
-    "psutil==7.2.2",
-    "typing_extensions==4.12.2",
-    "albumentations==1.4.18", 
-    "ultralytics-thop==2.0.19", # 模型參數與 GFLOPs 計算
+    "matplotlib>=3.3.0",
+    "numpy>=1.23.0",
+    "opencv-python>=4.6.0",
+    "pillow>=7.1.2",
+    "pyyaml",
+    "torch>=1.8.0",
+    "torchvision>=0.9.0",
+    "tqdm>=4.64.0",
+    "psutil",
+    "pandas>=1.1.4",
+    "scipy>=1.4.1",
+    "wandb"
 ]
 
-[project.optional-dependencies]
-dev = [
-    "polars==1.8.2",
-    "scikit-image==0.21.0",
-    "matplotlib==3.7.5",
-    "networkx==3.1",
-    "imageio==2.35.1"
-]
-
+# === 關鍵修正：強制限定打包的 Package，排除其他雜務資料夾 ===
 [tool.setuptools]
-# 定義哪些資料夾是 Python 套件 (Packages)
-packages = ["api", "ultralytics"]
+packages = ["ultralytics"]
 
 [tool.setuptools.package-dir]
-"api" = "api"
-"ultralytics" = "ultralytics"
+ultralytics = "ultralytics"

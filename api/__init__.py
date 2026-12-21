@@ -10,4 +10,4 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 # 這裡可以放一些全域變數，例如版本號
-__version__ = "1.0.0"
+__version__ = "2.0.0"
